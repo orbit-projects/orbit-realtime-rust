@@ -43,7 +43,7 @@ async fn body_errors_hide_application_details_and_end_the_stream() {
     ))]))
     .expect("response")
     .into_body();
-    let mut body = Box::pin(body);
+    let mut body = std::pin::pin!(body);
 
     let frame = body.as_mut().frame().await.expect("one error frame");
     let error = frame.expect_err("source error");
@@ -61,7 +61,7 @@ async fn body_reports_bounded_encoding_errors_without_source_details() {
     let body = response(stream::iter([Ok::<_, Infallible>(event)]))
         .expect("response")
         .into_body();
-    let mut body = Box::pin(body);
+    let mut body = std::pin::pin!(body);
 
     let frame = body.as_mut().frame().await.expect("one error frame");
     let error = frame.expect_err("encoding error");
